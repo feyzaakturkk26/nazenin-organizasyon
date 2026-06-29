@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazenin Organizasyon | Butik Davet & Tasarım</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Sosyal Medya İkonları İçin FontAwesome Kitaplığı -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #faf8f5;       
+            --bg-card: #ffffff;        
+            --text-main: #2a2a2a;      
+            --text-muted: #666666;     
+            --accent-color: #8c9a86;   
+            --accent-dark: #6e7c69;    
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background-color: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(140, 154, 134, 0.15);
+            z-index: 1000; padding: 20px 40px;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-title); font-size: 24px; font-weight: 600; letter-spacing: 2px; text-decoration: none; color: var(--text-main); }
+        .logo span { font-family: var(--font-body); font-size: 10px; display: block; letter-spacing: 4px; text-transform: uppercase; color: var(--accent-color); margin-top: 2px; }
+        .nav-menu { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-item a { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; color: var(--text-main); transition: color 0.3s; }
+        .nav-item a:hover { color: var(--accent-color); }
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .menu-toggle span { width: 25px; height: 2px; background-color: var(--text-main); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px;
+            /* DEĞİŞTİRİLECEK ALAN: Arka plana koymak istediğin görselin adını url('...') içine yazabilirsin */
+            background: linear-gradient(rgba(250, 248, 245, 0.4), rgba(250, 248, 245, 0.5)), 
+                        url('pictures/konsept3.jpg') no-repeat center center/cover;
+        }
+        .hero-content { max-width: 800px; }
+        .hero-subtitle { font-size: 12px; text-transform: uppercase; letter-spacing: 5px; color: var(--accent-color); margin-bottom: 20px; font-weight: 500; }
+        .hero-title { font-family: var(--font-title); font-size: 44px; font-weight: 400; margin-bottom: 30px; }
+        .hero-title em { font-style: italic; }
+
+        /* --- GENEL BÖLÜM AYARLARI --- */
+        section.section-padding { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-family: var(--font-title); font-size: 36px; font-weight: 400; margin-bottom: 15px; }
+        .section-header p { font-size: 14px; color: var(--text-muted); letter-spacing: 1px; }
+
+        /* --- KONSEPTLERİMİZ --- */
+        .concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .concept-card { background: var(--bg-card); border: 1px solid rgba(140, 154, 134, 0.1); padding: 40px 30px; text-align: center; transition: transform 0.3s; }
+        .concept-card:hover { transform: translateY(-5px); }
+        .concept-icon { font-size: 28px; margin-bottom: 20px; color: var(--accent-color); }
+        .concept-card h3 { font-family: var(--font-title); font-size: 22px; font-weight: 400; margin-bottom: 15px; }
+        .concept-card p { font-size: 14px; color: var(--text-muted); font-weight: 300; }
+
+        /* --- PAKETLER --- */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .price-card { background: var(--bg-card); border: 1px solid rgba(0,0,0,0.05); padding: 50px 35px; display: flex; flex-direction: column; position: relative; }
+        .price-card.featured { border: 2px solid var(--accent-color); }
+        .badge { position: absolute; top: 20px; right: 20px; background: var(--accent-color); color: white; font-size: 10px; padding: 5px 12px; letter-spacing: 1px; text-transform: uppercase; }
+        .price-card h3 { font-family: var(--font-title); font-size: 24px; font-weight: 400; margin-bottom: 15px; }
+        .price-value { font-size: 24px; font-weight: 600; margin-bottom: 30px; color: var(--accent-color); }
+        .price-features { list-style: none; margin-bottom: 40px; flex-grow: 1; }
+        .price-features li { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; font-weight: 300; display: flex; align-items: center; gap: 10px; }
+        .price-features li::before { content: "—"; color: var(--accent-color); }
+
+        /* --- EKSTRALAR --- */
+        .extras-section { background-color: #ffffff; padding: 100px 20px; }
+        .extras-container { max-width: 1200px; margin: 0 auto; }
+        .extras-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 40px; }
+        .extra-item { display: flex; background: var(--bg-color); border: 1px solid rgba(0,0,0,0.03); overflow: hidden; }
+        
+        /* DEĞİŞTİRİLECEK ALANLAR: İleride kendi çektiğin fotoğrafların adını url('...') kısmına yazacaksın */
+        .extra-img.pano { width: 40%; background-image: url('pictures/pano1.jpg'); background-size: cover; background-position: center; min-height: 200px; }
+        .extra-img.stand { width: 40%; background-image: url('pictures/stand4.jpg'); background-size: cover; background-position: center; min-height: 200px; }
+        
+        .extra-info { width: 60%; padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+        .extra-info h3 { font-family: var(--font-title); font-size: 20px; font-weight: 400; margin-bottom: 10px; }
+        .extra-info p { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; font-weight: 300; }
+        .extra-price { font-size: 16px; font-weight: 600; color: var(--accent-color); }
+
+        /* --- BUTONLAR --- */
+        .cta-btn {
+            display: block; text-align: center; padding: 14px 20px; background-color: var(--accent-color); color: white;
+            font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; width: 100%;
+        }
+        .cta-btn:hover { background-color: var(--text-main); }
+
+        /* --- FOOTER (SOSYAL MEDYA & SÖZLEŞME) --- */
+        footer { background-color: var(--text-main); color: #ffffff; padding: 60px 20px; text-align: center; }
+        .footer-logo { font-family: var(--font-title); font-size: 26px; letter-spacing: 2px; margin-bottom: 10px; }
+        .footer-logo span { font-family: var(--font-body); font-size: 10px; display: block; letter-spacing: 4px; color: var(--accent-color); }
+        .footer-text { font-size: 13px; color: #aaaaaa; max-width: 600px; margin: 0 auto 30px auto; font-weight: 300; }
+        
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 30px; }
+        .social-icon { color: #ffffff; font-size: 20px; transition: color 0.3s; text-decoration: none; }
+        .social-icon:hover { color: var(--accent-color); }
+        
+        .footer-copy { font-size: 11px; color: #666666; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* --- MOBIL RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .menu-toggle { display: flex; }
+            .nav-menu {
+                position: absolute; top: 70px; left: 0; width: 100%; background-color: var(--bg-color);
+                flex-direction: column; gap: 0; text-align: center; max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+                border-bottom: 1px solid rgba(140, 154, 134, 0.1);
+            }
+            .nav-menu.active { max-height: 350px; }
+            .nav-item { padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,0.02); }
+            
+            .hero-title { font-size: 30px; }
+            section.section-padding, .extras-section { padding: 60px 20px; }
+            
+            .concept-grid, .pricing-grid, .extras-grid { grid-template-columns: 100%; gap: 20px; }
+            .extra-item { flex-direction: column; }
+            .extra-img.pano, .extra-img.stand { width: 100%; height: 200px; }
+            .extra-info { width: 100%; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVİGASYON -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">NAZENİN<span>ORGANİZASYON</span></a>
+            <div class="menu-toggle" id="mobile-menu"><span></span><span></span><span></span></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+                <li class="nav-item"><a href="konseptler.html">Konseptlerimiz</a></li>
+                <li class="nav-item"><a href="panolar.html">Karşılama Panoları</a></li>
+                <li class="nav-item"><a href="stantlar.html">Yüzük Stantları</a></li>
+                <li class="nav-item"><a href="hakkimizda.html">Biz Kimiz?</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO (GİRİŞ) -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Nazenin Dokunuşlar</p>
+            <h1 class="hero-title">Hayallerinizdeki Günü <em>Nazenin</em> Detaylarla İşliyoruz</h1>
+            <a href="konseptler.html" class="cta-btn" style="display:inline-block; width:auto; padding:14px 35px;">Seçenekleri İncele</a>
+        </div>
+    </section>
+
+    <!-- HİZMET SEÇENEKLERİ -->
+    <section class="section-padding" id="konseptler">
+        <div class="section-header">
+            <h2>Hizmet Seçeneklerimiz</h2>
+            <p>Hayatınızın en değerli anlarında, konsepte özel butik tasarımlar</p>
+        </div>
+        <div class="concept-grid">
+            <div class="concept-card">
+                <div class="concept-icon"><i class="fa-regular fa-heart"></i></div>
+                <h3>Söz & Nişan</h3>
+                <p>Ev konforunda ya da butik mekanlarda, zengin drapaj tüller ve peri ışıklarla donatılmış asil kurulumlar.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon"><i class="fa-cake-candles fa-regular"></i></div>
+                <h3>Doğum Günü</h3>
+                <p>Yeni yaşınızı soft tonlar, el yapımı özel çiçek buketleri ve modern arka fonlarla unutulmaz kılıyoruz.</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-icon"><i class="fa-regular fa-star"></i></div>
+                <h3>Yıldönümü & Davet</h3>
+                <p>Yılların getirdiği zarafeti, şık şamdanlar ve romantik detaylarla işlediğimiz soft tasarımlarla kutlayın.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAKETLERİMİZ -->
+    <section class="section-padding" id="paketler" style="background-color: rgba(140, 154, 134, 0.03); max-width:100%;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="section-header">
+                <h2>Kurulum Paketleri</h2>
+                <p>Etkinliğinize en uygun temel alt yapıyı seçin</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Mini Paket -->
+                <div class="price-card">
+                    <h3>Zarif Başlangıç</h3>
+                    <div class="price-value">Temel Kurulum</div>
+                    <ul class="price-features">
+                        <li>Ahşap / Metal Arka Fon (Tag)</li>
+                        <li>Standart Drapaj Tül Süslemesi</li>
+                        <li>Peri Led Işıklandırma Sistemi</li>
+                        <li>2 Adet Konsept Sandalye</li>
+                    </ul>
+                    <button class="cta-btn" onclick="sendWhatsApp('Zarif Başlangıç Paketi')">WhatsApp ile Detay Al</button>
+                </div>
+                <!-- Standart Paket -->
+                <div class="price-card featured">
+                    <div class="badge">En Popüler</div>
+                    <h3>Nazenin Şıklık</h3>
+                    <div class="price-value">Zengin İçerik</div>
+                    <ul class="price-features">
+                        <li>Premium Ahşap / Akrilik Tag</li>
+                        <li>Özel Tasarım Yapay Çiçek Süsleri</li>
+                        <li>Sarkıt Edison Rustik Ampuller</li>
+                        <li>Premium Sandalye ve Orta Sehpa</li>
+                        <li>Konsept Kilimleri & Mumlar</li>
+                    </ul>
+                    <button class="cta-btn" onclick="sendWhatsApp('Nazenin Şıklık Paketi')">WhatsApp ile Detay Al</button>
+                </div>
+                <!-- Lüks Paket -->
+                <div class="price-card">
+                    <h3>Dolu Dolu Davet</h3>
+                    <div class="price-value">Premium Çözüm</div>
+                    <ul class="price-features">
+                        <li>Mekana Özel Geniş Tag Tasarımı</li>
+                        <li>Yoğun Okaliptüs ve Gül Aranjmanları</li>
+                        <li>Komple Arka Fon Işık Duvarı</li>
+                        <li>Tüm Oturma Düzeni Detayları</li>
+                        <li>Lojistik & Detaylı Kurulum Hizmeti</li>
+                    </ul>
+                    <button class="cta-btn" onclick="sendWhatsApp('Dolu Dolu Davet Paketi')">WhatsApp ile Detay Al</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EKSTRALAR -->
+    <section class="extras-section" id="ekstralar">
+        <div class="extras-container">
+            <div class="section-header">
+                <h2>Paketinizi Özelleştirin</h2>
+                <p>Seçtiğiniz temel pakete ek tasarım detayları ilave edebilirsiniz</p>
+            </div>
+            <div class="extras-grid">
+                <div class="extra-item">
+                    <div class="extra-img pano"></div>
+                    <div class="extra-info">
+                        <h3>Tasarım Karşılama Panoları</h3>
+                        <p>Ahşap şövale üzerinde, etkinliğinize özel isim ve tarih yazılı, alt kısmı el yapımı çiçek kutulu premium karşılama panosu.</p>
+                        <button class="cta-btn" onclick="sendWhatsApp('Ekstra: Tasarım Karşılama Panosu')">Paketime Ekle</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-img stand"></div>
+                    <div class="extra-info">
+                        <h3>Özel Cam & Pleksi Yüzük Standları</h3>
+                        <p>İçi doğal yosun dolgulu, isminize özel saten kurdeleli, şık makas ve yükselticileri içeren tasarım tepsiler ve stantlar.</p>
+                        <button class="cta-btn" onclick="sendWhatsApp('Ekstra: Özel Yüzük Standı')">Paketime Ekle</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (İLETİŞİM & SOSYAL MEDYA) -->
+    <footer>
+        <div class="footer-logo">NAZENİN<span>ORGANİZASYON</span></div>
+        <p class="footer-text">En özel anlarınızı zarafetle tasarlamak için buradayız. Sosyal medya hesaplarımızdan yapım aşamalarımızı ve güncel konseptlerimizi takip edebilirsiniz.</p>
+        
+        <!-- DEĞİŞTİRİLECEK ALAN: '#' kısımlarına kendi profil linklerinizi yapıştırın -->
+        <div class="social-links">
+            <a href="https://instagram.com/nazenin_organizasyon" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@nazenin.organizas" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://pinterest.com/nazeninorganizasyon" target="_blank" class="social-icon" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="mailto:nazeninorganizasyon3@gmail.com" class="social-icon" title="E-Posta"><i class="far fa-envelope"></i></a>
+        </div>
+        
+        <div class="footer-copy">&copy; 2026 Nazenin Organizasyon. Tüm Hakları Saklıdır.</div>
+    </footer>
+
+    <!-- WHATSAPP VE MOBİL MENÜ SCRIPT KODLARI -->
+    <script>
+        // Mobil Menü Açma/Kapatma
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Akıllı WhatsApp Yönlendirme Fonksiyonu
+        function sendWhatsApp(secimAdi) {
+            // DEĞİŞTİRİLECEK ALAN: Buradaki telefon numarasını kendi numaranızla değiştirin (Başında 90 olmalı)
+            const telefonNumarasi = "905551234567"; 
+            
+            const mesaj = `Merhaba Nazenin Organizasyon, web siteniz üzerinden hizmetlerinizi inceledim. "${secimAdi}" hakkında detaylı bilgi ve müsaitlik durumu almak istiyorum.`;
+            const encodeMesaj = encodeURIComponent(mesaj);
+            const whatsappURL = `https://wa.me/${telefonNumarasi}?text=${encodeMesaj}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
